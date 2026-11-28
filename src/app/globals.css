@@ -1,26 +1,196 @@
 @import "tailwindcss";
 
+/* ============================================================================
+   MODERN EDITORIAL ENGINEERING PORTFOLIO — DESIGN TOKENS & LAYERED STYLES
+   Palette:
+     Deep charcoal : #101114
+     Elevated card : #16171C
+     Warm off-white: #F1EFE9
+     Muted grey    : #92939A
+     Burnt orange  : #C86A4A
+   ============================================================================ */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-canvas: #101114;
+  --bg-surface: #16171C;
+  --bg-surface-hover: #1C1E24;
+  --text-primary: #F1EFE9;
+  --text-secondary: #92939A;
+  --accent: #C86A4A;
+  --accent-soft: rgba(200, 106, 74, 0.14);
+  --border-subtle: rgba(241, 239, 233, 0.1);
+  --border-strong: rgba(241, 239, 233, 0.2);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+    background-color: #101114;
+    color: #F1EFE9;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  body {
+    background-color: #101114;
+    color: #F1EFE9;
+    font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  section[id] {
+    scroll-margin-top: 4.5rem;
+  }
+
+  ::selection {
+    background-color: #C86A4A;
+    color: #101114;
+  }
+
+  button,
+  a,
+  input,
+  textarea,
+  select {
+    touch-action: manipulation;
+    transition-property: color, background-color, border-color, opacity, transform, box-shadow;
+    transition-duration: 200ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid #C86A4A;
+    outline-offset: 3px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Font utility helpers mapped to next/font CSS variables */
+.font-serif {
+  font-family: var(--font-serif), Georgia, serif;
+}
+
+.font-sans {
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+}
+
+.font-mono {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Editorial Eyebrow Label */
+.eyebrow {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #C86A4A;
+}
+
+/* Fine Architectural Blueprint Grid */
+.editorial-grid {
+  background-image:
+    linear-gradient(to right, rgba(241, 239, 233, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(241, 239, 233, 0.032) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Subtle Static Grain Overlay */
+.editorial-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.038'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+/* Section Hairline Rule */
+.section-hairline {
+  border-top: 1px solid rgba(241, 239, 233, 0.09);
+}
+
+/* Editorial Elevated Card */
+.editorial-card {
+  background-color: #16171C;
+  border: 1px solid rgba(241, 239, 233, 0.1);
+}
+
+.editorial-card:hover {
+  border-color: rgba(200, 106, 74, 0.35);
+}
+
+/* Technology Tag */
+.pill-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.72rem;
+  border-radius: 6px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+  color: #D7D4CC;
+  background-color: rgba(241, 239, 233, 0.04);
+  border: 1px solid rgba(241, 239, 233, 0.1);
+}
+
+.pill-tag:hover {
+  border-color: rgba(200, 106, 74, 0.45);
+  color: #F1EFE9;
+}
+
+/* Warm Accent Underline */
+.accent-underline {
+  position: relative;
+}
+
+.accent-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 1.5px;
+  background-color: #C86A4A;
+  opacity: 0.82;
+  transition: opacity 200ms ease;
+}
+
+.accent-underline:hover::after {
+  opacity: 1;
+}
+
+/* Custom Subtle Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #101114;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(241, 239, 233, 0.16);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(200, 106, 74, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

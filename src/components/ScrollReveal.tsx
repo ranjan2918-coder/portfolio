@@ -1,7 +1,8 @@
 "use client";
 
-import { useRef, useEffect, ReactNode } from "react";
-import { motion, useInView, useReducedMotion } from "framer-motion";
+import { ReactNode } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import { EASE_EDITORIAL, VIEWPORT_CONFIG } from "@/lib/motion";
 
 interface ScrollRevealProps {
   children: ReactNode;
@@ -16,15 +17,13 @@ export default function ScrollReveal({
   delay = 0,
   direction = "up",
 }: ScrollRevealProps) {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-80px" });
   const prefersReducedMotion = useReducedMotion();
 
   const directionOffset = {
-    up: { y: 40, x: 0 },
-    down: { y: -40, x: 0 },
-    left: { x: 40, y: 0 },
-    right: { x: -40, y: 0 },
+    up: { y: 20, x: 0 },
+    down: { y: -20, x: 0 },
+    left: { x: 24, y: 0 },
+    right: { x: -24, y: 0 },
   };
 
   if (prefersReducedMotion) {
@@ -33,21 +32,17 @@ export default function ScrollReveal({
 
   return (
     <motion.div
-      ref={ref}
       className={className}
       initial={{
         opacity: 0,
         ...directionOffset[direction],
       }}
-      animate={
-        isInView
-          ? { opacity: 1, x: 0, y: 0 }
-          : { opacity: 0, ...directionOffset[direction] }
-      }
+      whileInView={{ opacity: 1, x: 0, y: 0 }}
+      viewport={VIEWPORT_CONFIG}
       transition={{
-        duration: 0.6,
+        duration: 0.52,
         delay,
-        ease: [0.21, 0.47, 0.32, 0.98],
+        ease: EASE_EDITORIAL,
       }}
     >
       {children}
