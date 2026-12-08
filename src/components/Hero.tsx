@@ -13,7 +13,6 @@ import {
 import {
   ArrowRight,
   ArrowDown,
-  Download,
   GraduationCap,
   ArrowUpRight,
 } from "lucide-react";
@@ -235,13 +234,14 @@ export default function Hero() {
               <motion.a
                 {...(prefersReducedMotion ? {} : buttonMotion)}
                 href={hero.ctaSecondary.href}
-                download="Ranjan_S_Resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="group inline-flex items-center justify-center gap-2 min-h-[46px] px-4 sm:px-5 py-3 rounded-md bg-[#16171C]/90 hover:bg-[#1C1E24] border border-[#F1EFE9]/18 hover:border-[#C86A4A]/60 text-[#F1EFE9] font-medium text-xs sm:text-sm transition-colors duration-200 backdrop-blur-md"
               >
                 <span>{hero.ctaSecondary.label}</span>
-                <Download
-                  size={14}
-                  className="text-[#C86A4A] transition-transform duration-200 group-hover:translate-y-0.5 shrink-0"
+                <ArrowUpRight
+                  size={15}
+                  className="text-[#C86A4A] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0"
                   aria-hidden="true"
                 />
               </motion.a>

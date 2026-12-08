@@ -101,8 +101,8 @@ export const hero = {
   availability: "Available for AI/ML, Full-Stack & Edge IoT Internships",
   ctaPrimary: { label: "View Projects", href: "#projects" },
   ctaSecondary: {
-    label: "Download Resume",
-    href: "/Ranjan_S_Resume.pdf",
+    label: "View Resume",
+    href: "https://drive.google.com/file/d/1Oj4elE2wZOXT5FC-MLqR6M-D2zJ-BWL7/view?usp=sharing",
   },
 };
 
