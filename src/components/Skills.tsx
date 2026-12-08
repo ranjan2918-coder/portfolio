@@ -4,6 +4,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { skillCategories } from "@/data/portfolio";
 import ScrollReveal from "./ScrollReveal";
 import SpotlightCard from "./SpotlightCard";
+import EngineeringPipeline from "./EngineeringPipeline";
 import {
   Brain,
   Cpu,
@@ -197,6 +198,9 @@ export default function Skills() {
             );
           })}
         </motion.div>
+
+        {/* Interactive 3-Step Engineering Architecture Flow */}
+        <EngineeringPipeline />
       </div>
     </section>
   );
