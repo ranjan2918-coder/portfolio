@@ -23,7 +23,6 @@ import ScrollReveal from "./ScrollReveal";
 import SpotlightCard from "./SpotlightCard";
 import {
   VIEWPORT_CONFIG,
-  SPRING_SNAPPY,
   staggerContainer,
   fadeUpItem,
   chipContainer,
@@ -489,40 +488,9 @@ function CaseStudyModal({
   );
 }
 
-type ProjectFilter = "all" | "ai-ml" | "iot" | "web";
-
-const PROJECT_FILTERS: { id: ProjectFilter; label: string }[] = [
-  { id: "all", label: "All Builds" },
-  { id: "ai-ml", label: "AI & NLP" },
-  { id: "iot", label: "Edge IoT" },
-  { id: "web", label: "Full-Stack" },
-];
-
-function matchesProjectFilter(project: Project, filter: ProjectFilter): boolean {
-  if (filter === "all") return true;
-  if (filter === "iot") {
-    return project.stack.some((t) =>
-      ["ESP32", "IoT", "RS-485", "Modbus"].includes(t)
-    );
-  }
-  if (filter === "ai-ml") {
-    return project.stack.some((t) =>
-      ["K-Means Clustering", "Multilingual AI", "Bhashini STT", "Python"].includes(t)
-    );
-  }
-  return project.stack.some((t) =>
-    ["Next.js", "React.js", "Node.js"].includes(t)
-  );
-}
-
 export default function Ventures() {
   const [selected, setSelected] = useState<Project | null>(null);
-  const [activeFilter, setActiveFilter] = useState<ProjectFilter>("all");
   const prefersReducedMotion = useReducedMotion();
-
-  const visibleProjects = projects.filter((p) =>
-    matchesProjectFilter(p, activeFilter)
-  );
 
   return (
     <section
@@ -532,7 +500,7 @@ export default function Ventures() {
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 relative z-10">
         <ScrollReveal>
-          <div className="mb-10">
+          <div className="mb-14">
             <div className="eyebrow mb-4">Featured Projects</div>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end">
               <div className="lg:col-span-6">
@@ -553,49 +521,17 @@ export default function Ventures() {
           </div>
         </ScrollReveal>
 
-        {/* Interactive Category Switcher Pills (CarbonChain segmented filter pattern) */}
-        <div
-          role="tablist"
-          aria-label="Filter featured projects"
-          className="inline-flex flex-wrap items-center gap-1 p-1 rounded-lg bg-[#16171C] border border-[#F1EFE9]/10 mb-10"
+        <motion.div
+          variants={prefersReducedMotion ? undefined : staggerContainer}
+          initial={prefersReducedMotion ? false : "hidden"}
+          whileInView="visible"
+          viewport={VIEWPORT_CONFIG}
+          className="space-y-7"
         >
-          {PROJECT_FILTERS.map((tab) => {
-            const isActive = activeFilter === tab.id;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                onClick={() => setActiveFilter(tab.id)}
-                className={`relative px-4 py-2 rounded-md text-xs font-mono transition-colors cursor-pointer ${
-                  isActive
-                    ? "text-[#101114] font-semibold"
-                    : "text-[#92939A] hover:text-[#F1EFE9]"
-                }`}
-              >
-                {isActive && (
-                  <motion.span
-                    layoutId="project-filter-pill"
-                    transition={SPRING_SNAPPY}
-                    className="absolute inset-0 rounded-md bg-[#F1EFE9]"
-                    aria-hidden="true"
-                  />
-                )}
-                <span className="relative z-10">{tab.label}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        <motion.div layout className="space-y-7">
-          {visibleProjects.map((project, idx) => (
+          {projects.map((project, idx) => (
             <motion.div
               key={project.id}
-              layout={!prefersReducedMotion}
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              variants={prefersReducedMotion ? undefined : fadeUpItem}
             >
               <SpotlightCard
                 className="w-full"
