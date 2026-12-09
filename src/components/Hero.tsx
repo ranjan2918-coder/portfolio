@@ -207,7 +207,7 @@ export default function Hero() {
               <span className="leading-snug">{hero.educationLine}</span>
             </motion.div>
 
-            {/* Actions: View Projects, Download Resume, GitHub, LinkedIn */}
+            {/* Actions: View Projects, View Resume (Google Drive), GitHub, LinkedIn */}
             <motion.div
               initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
