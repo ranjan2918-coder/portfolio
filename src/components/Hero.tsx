@@ -411,25 +411,13 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Bottom Editorial Domain Strip & Scroll Indicator */}
+      {/* Bottom Scroll Indicator */}
       <motion.div
         initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.55, delay: 0.5, ease: EASE_EDITORIAL }}
-        className="max-w-6xl mx-auto w-full px-5 sm:px-8 lg:px-10 pt-6 border-t border-[#F1EFE9]/[0.08] relative z-10 flex flex-wrap items-center justify-between gap-4 text-[11px] font-mono uppercase tracking-[0.16em] text-[#92939A]"
+        className="max-w-6xl mx-auto w-full px-5 sm:px-8 lg:px-10 pt-6 border-t border-[#F1EFE9]/[0.08] relative z-10 flex items-center justify-center text-[11px] font-mono uppercase tracking-[0.16em] text-[#92939A]"
       >
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-          <span>
-            <span className="text-[#C86A4A]">01</span> Applied Machine Learning
-          </span>
-          <span>
-            <span className="text-[#C86A4A]">02</span> Full-Stack Systems
-          </span>
-          <span>
-            <span className="text-[#C86A4A]">03</span> Edge Telemetry &amp; IoT
-          </span>
-        </div>
-
         <a
           href="#skills"
           className="inline-flex items-center gap-2 text-[#D7D4CC] hover:text-[#C86A4A] transition-colors"
